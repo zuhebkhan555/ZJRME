@@ -81,13 +81,11 @@ const SETUPS = [
 ]
 
 const VENUES = [
-  ['palace', 'Palace Grounds', 'Bengaluru · Grounds and pavilions', 'grounds', 'expo', 'Grand open grounds for expos, concerts, weddings and festivals.'],
-  ['biec', 'BIEC', 'Bangalore International Exhibition Centre', 'hall', 'expo', 'Purpose-built halls for international trade fairs and large expos.'],
-  ['sheraton', 'Sheraton Grand', 'Bengaluru · Five-star ballroom', 'ballroom', 'banquet', 'Elegant ballrooms for galas, conferences and award nights.'],
-  ['jw', 'JW Marriott', 'Bengaluru · Five-star ballroom', 'ballroom', 'banquet', 'Refined spaces for leadership summits, launches and celebrations.'],
-  ['itc', 'ITC Gardenia', 'Bengaluru · Five-star ballroom', 'ballroom', 'theatre', 'Luxurious halls for corporate conferences and cultural evenings.'],
-  ['taj', 'Taj West End', 'Bengaluru · Heritage lawns and ballroom', 'grounds', 'cocktail', 'Heritage gardens for receptions, soirées and intimate galas.'],
-  ['leela', 'The Leela Palace', 'Bengaluru · Five-star ballroom', 'ballroom', 'banquet', 'Palatial interiors for weddings, VIP dinners and premium launches.'],
+  ['hall', 'Exhibition hall', 'Indoor halls for trade fairs and expos', 'hall', 'expo', 'Large indoor halls for international trade fairs, expos and pavilions.'],
+  ['grounds', 'Open grounds', 'Outdoor grounds and pavilions', 'grounds', 'expo', 'Grand open grounds for expos, concerts, weddings and festivals.'],
+  ['ballroom', 'Grand ballroom', 'Five-star ballroom', 'ballroom', 'banquet', 'Elegant ballrooms for galas, award nights and VIP dinners.'],
+  ['conference', 'Conference hall', 'Summits and keynotes', 'ballroom', 'theatre', 'Refined halls for leadership summits, conferences and launches.'],
+  ['lawns', 'Garden lawns', 'Receptions under the sky', 'grounds', 'cocktail', 'Lush lawns for receptions, soirées and intimate celebrations.'],
 ]
 
 const BOOTHS = [[3, 3], [6, 3], [6, 6], [9, 6]]
@@ -107,7 +105,7 @@ function Decor({ type }) {
 }
 
 export default function Venue() {
-  const [venue, setVenue] = useState(VENUES[1])
+  const [venue, setVenue] = useState(VENUES[0])
   const [kind, setKind] = useState('expo')
   const [booth, setBooth] = useState(BOOTHS[0])
   const [light, setLight] = useState(true)
@@ -121,13 +119,13 @@ export default function Venue() {
       <div className="wrap">
         <motion.div initial={{ opacity: 0, y: 60, rotateX: 22, scale: 0.96, transformPerspective: 1100 }} whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 1, ease }} style={{ maxWidth: 820 }}>
           <div className="kicker">Custom. Fast. Collaborative.</div>
-          <h2>Bengaluru's finest venues, planned with precision</h2>
-          <p className="lead">From the grounds of Palace Grounds and the halls of BIEC to five-star ballrooms, we plan each space together with you: layout, seating, guest flow and atmosphere, agreed long before the day.</p>
+          <h2>Every space, planned with precision</h2>
+          <p className="lead">From exhibition halls and open grounds to five-star ballrooms, we plan each space together with you: layout, seating, guest flow and atmosphere, agreed long before the day.</p>
         </motion.div>
 
         <motion.div className="v-app" initial={{ opacity: 0, y: 60, rotateX: 22, scale: 0.96, transformPerspective: 1100 }} whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 1, ease, delay: 0.1 }}>
           <div className="v-bar"><i /><i /><i /><span>Miraya venue planner</span><em>Illustrative layouts</em></div>
-          <div className="v-venues" role="tablist" aria-label="Venue">
+          <div className="v-venues" role="tablist" aria-label="Type of space">
             {VENUES.map((v) => <button key={v[0]} id={`venue-${v[0]}`} role="tab" aria-selected={venue[0] === v[0]} className={venue[0] === v[0] ? 'on' : ''} onClick={() => pick(v)}>{v[1]}</button>)}
           </div>
           <div className="v-body">
@@ -149,18 +147,33 @@ export default function Venue() {
               <label className="v-tog" htmlFor="v-light"><input id="v-light" type="checkbox" checked={light} onChange={(e) => setLight(e.target.checked)} /> Show stage lighting</label>
             </div>
             <div className="v-plan">
-              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Illustrative ${setup[1]} layout at ${venue[1]}`}>
+              <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Illustrative ${setup[1]} layout in a ${venue[1].toLowerCase()} with stage, podium and lighting`}>
                 <defs>
                   <pattern id="vg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)" /></pattern>
                   <pattern id="vc" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M14 2l12 12-12 12L2 14z" fill="none" stroke="rgba(217,178,92,.09)" /></pattern>
+                  <linearGradient id="vb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff3c4" stopOpacity=".75" /><stop offset="1" stopColor="#fff3c4" stopOpacity="0" /></linearGradient>
+                  <radialGradient id="vu"><stop offset="0" stopColor="#ffcf7a" stopOpacity=".65" /><stop offset="1" stopColor="#ff9f4a" stopOpacity="0" /></radialGradient>
                   <radialGradient id="vl" cx=".5" cy="0" r=".9"><stop offset="0" stopColor="#ffe9a8" stopOpacity=".5" /><stop offset="1" stopColor="#ffe9a8" stopOpacity="0" /></radialGradient>
                 </defs>
                 <rect x="10" y="8" width={W - 20} height={H - 16} rx="10" className={`v-floor ${type}`} />
                 <rect x="10" y="8" width={W - 20} height={H - 16} rx="10" fill={type === 'ballroom' ? 'url(#vc)' : 'url(#vg)'} />
                 <Decor type={type} />
-                {light && <path d={`M${STAGE.x + 20} ${STAGE.y + STAGE.h} L${STAGE.x - 70} ${H - 30} L${STAGE.x + STAGE.w + 70} ${H - 30} L${STAGE.x + STAGE.w - 20} ${STAGE.y + STAGE.h}Z`} fill="url(#vl)" />}
+                {light && <g className="v-beams">
+                  <path d={`M${STAGE.x + 20} ${STAGE.y + STAGE.h} L${STAGE.x - 70} ${H - 30} L${STAGE.x + STAGE.w + 70} ${H - 30} L${STAGE.x + STAGE.w - 20} ${STAGE.y + STAGE.h}Z`} fill="url(#vl)" />
+                  {[STAGE.x + 14, STAGE.x + 70, STAGE.x + STAGE.w - 70, STAGE.x + STAGE.w - 14].map((x, i) => <path key={x} className={`v-beam b${i}`} d={`M${x} ${STAGE.y + 4} L${x - 26 + i * 8} ${STAGE.y + 150} L${x + 26 + i * 8} ${STAGE.y + 150}Z`} fill="url(#vb)" />)}
+                  {[40, 130, 220, 310].map((y) => <g key={y}><circle cx="22" cy={y} r="14" fill="url(#vu)" className="v-up" /><circle cx={W - 22} cy={y} r="14" fill="url(#vu)" className="v-up" /></g>)}
+                </g>}
                 <rect x={STAGE.x} y={STAGE.y} width={STAGE.w} height={STAGE.h} rx="6" className="v-stage" />
-                <text x={W / 2} y={STAGE.y + 33} textAnchor="middle" className="v-lbl">STAGE · LED WALL</text>
+                <rect x={STAGE.x + 30} y={STAGE.y + 5} width={STAGE.w - 60} height="14" rx="2" className="v-led" />
+                <text x={W / 2} y={STAGE.y + 15} textAnchor="middle" className="v-sm2">LED WALL</text>
+                <text x={W / 2} y={STAGE.y + 34} textAnchor="middle" className="v-lbl">STAGE</text>
+                <g className="v-podium"><rect x={STAGE.x + STAGE.w - 46} y={STAGE.y + 26} width="26" height="18" rx="3" /><rect x={STAGE.x + STAGE.w - 42} y={STAGE.y + 22} width="18" height="5" rx="2" className="top" /><circle cx={STAGE.x + STAGE.w - 33} cy={STAGE.y + 20} r="2" className="mic" /></g>
+                <text x={STAGE.x + STAGE.w - 33} y={STAGE.y + STAGE.h + 11} textAnchor="middle" className="v-sm2 d">PODIUM</text>
+                <g className="v-truss">
+                  <rect x={STAGE.x - 14} y={STAGE.y - 6} width={STAGE.w + 28} height="5" rx="2" />
+                  {[STAGE.x + 14, STAGE.x + 70, STAGE.x + STAGE.w - 70, STAGE.x + STAGE.w - 14].map((x) => <circle key={x} cx={x} cy={STAGE.y - 4} r="4.5" className={light ? 'on' : ''} />)}
+                </g>
+                {light && <><g className="v-spk"><rect x={STAGE.x - 26} y={STAGE.y + 14} width="12" height="26" rx="2" /><rect x={STAGE.x + STAGE.w + 14} y={STAGE.y + 14} width="12" height="26" rx="2" /></g></>}
                 {kind !== 'expo' && <rect x="110" y="80" width="380" height="6" rx="3" className="v-aisle" />}
                 <g key={kind + booth.join()} className="v-items">{items}</g>
                 <g className="v-exit"><rect x="10" y="170" width="6" height="40" /><rect x={W - 16} y="170" width="6" height="40" /><rect x="270" y={H - 14} width="60" height="6" /></g>
@@ -169,7 +182,7 @@ export default function Venue() {
             </div>
           </div>
         </motion.div>
-        <p className="note">Layouts are illustrative. Every final plan follows the venue's approved floor plan, capacity and safety rules. Venue names are shown as examples of the spaces we plan for.</p>
+        <p className="note">Layouts are illustrative. Every final plan follows the venue's approved floor plan, capacity and safety rules.</p>
 
         <div className="v-feats">
           {FEATURES.map(([t, d, ic], i) => (

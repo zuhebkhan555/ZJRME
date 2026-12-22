@@ -656,3 +656,16 @@ footer img{height:auto;width:220px}
 .bg-links .btn{gap:8px}
 
 @media(prefers-reduced-motion:reduce){.intro3d{display:none}.logo-3d,.logo-shine{animation:none;transform:none}}
+
+/* venue planner: podium, truss and lighting */
+.v-led{fill:#12343c;stroke:#2fd0c0;stroke-width:1}
+.v-sm2{font:600 8px Figtree,sans-serif;fill:#9ff1e6;letter-spacing:.12em}.v-sm2.d{fill:#d9b877}
+.v-podium rect{fill:#5c3b1e;stroke:#f3d48a;stroke-width:1}.v-podium .top{fill:#f3d48a}.v-podium .mic{fill:#fff}
+.v-truss rect{fill:#7d8a90}.v-truss circle{fill:#39454a;stroke:#9aa6ab}.v-truss circle.on{fill:#fff3c4;filter:drop-shadow(0 0 4px #ffe08a)}
+.v-beam{mix-blend-mode:screen;transform-box:fill-box;transform-origin:50% 0;animation:vsweep 5s ease-in-out infinite alternate}
+.v-beam.b1{animation-delay:-1.2s}.v-beam.b2{animation-delay:-2.4s}.v-beam.b3{animation-delay:-3.6s}
+.v-up{animation:vpulse 3.2s ease-in-out infinite alternate}
+.v-spk rect{fill:#1b1b1b;stroke:#555}
+@keyframes vsweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes vpulse{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.v-beam,.v-up{animation:none}}
