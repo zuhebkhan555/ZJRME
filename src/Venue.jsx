@@ -20,6 +20,75 @@ const SIDES = [
 ]
 
 
+const SPORTS = [['kabaddi', 'Kabaddi'], ['football', 'Football'], ['ice', 'Ice skating']]
+const SHAPES = [['round', 'Round'], ['rect', 'Rectangular']]
+const AC = { x: 300, y: 190 }, PF = { w: 184, h: 140 }
+
+function Field({ sport }) {
+  const fx = AC.x - 62, fy = AC.y - 50, fw = 124, fh = 80
+  if (sport === 'kabaddi') return (<g className="f-kab">
+    <rect x={fx} y={fy} width={fw} height={fh} rx="2" className="mat" />
+    <line x1={AC.x} y1={fy} x2={AC.x} y2={fy + fh} /><line x1={AC.x - 26} y1={fy} x2={AC.x - 26} y2={fy + fh} /><line x1={AC.x + 26} y1={fy} x2={AC.x + 26} y2={fy + fh} />
+    <line x1={AC.x - 40} y1={fy} x2={AC.x - 40} y2={fy + fh} className="d" /><line x1={AC.x + 40} y1={fy} x2={AC.x + 40} y2={fy + fh} className="d" />
+    <rect x={fx} y={fy - 7} width={fw} height="5" className="lobby" /><rect x={fx} y={fy + fh + 2} width={fw} height="5" className="lobby" />
+  </g>)
+  if (sport === 'football') return (<g className="f-foot">
+    <rect x={fx} y={fy} width={fw} height={fh} rx="2" className="turf" />
+    {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={fx + i * fw / 6} y={fy} width={fw / 12} height={fh} className="stripe" />)}
+    <rect x={fx} y={fy} width={fw} height={fh} rx="2" className="ln" /><line x1={AC.x} y1={fy} x2={AC.x} y2={fy + fh} className="ln" /><circle cx={AC.x} cy={AC.y - 10} r="13" className="ln" />
+    <rect x={fx} y={AC.y - 26} width="16" height="32" className="ln" /><rect x={fx + fw - 16} y={AC.y - 26} width="16" height="32" className="ln" />
+    <rect x={fx - 5} y={AC.y - 17} width="5" height="14" className="goal" /><rect x={fx + fw} y={AC.y - 17} width="5" height="14" className="goal" />
+  </g>)
+  return (<g className="f-ice">
+    <rect x={fx - 6} y={fy} width={fw + 12} height={fh} rx="26" className="ice" />
+    <line x1={AC.x} y1={fy} x2={AC.x} y2={fy + fh} className="red" /><line x1={AC.x - 30} y1={fy} x2={AC.x - 30} y2={fy + fh} className="blue" /><line x1={AC.x + 30} y1={fy} x2={AC.x + 30} y2={fy + fh} className="blue" />
+    <circle cx={AC.x} cy={AC.y - 10} r="14" className="blue c" /><circle cx={AC.x - 46} cy={AC.y - 10} r="9" className="red c" /><circle cx={AC.x + 46} cy={AC.y - 10} r="9" className="red c" />
+  </g>)
+}
+
+function Arena({ sport, shape, light }) {
+  const seats = []
+  if (shape === 'round') {
+    for (let i = 0; i < 4; i++) {
+      const rx = 142 + i * 26, ry = 107 + i * 17, n = Math.round((2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2)) / 12)
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2, deg = ((a * 180) / Math.PI) % 90
+        if (deg < 7 || deg > 83) continue
+        seats.push(<circle key={`r${i}-${k}`} cx={AC.x + Math.cos(a) * rx} cy={AC.y + Math.sin(a) * ry} r="3.6" className={i === 0 ? 'v-seat vipseat' : 'v-seat'} />)
+      }
+    }
+  } else {
+    const L = AC.x - PF.w / 2, R = AC.x + PF.w / 2, T = AC.y - PF.h / 2, B = AC.y + PF.h / 2
+    for (let r = 0; r < 4; r++) for (let x = L - 40; x <= R + 40; x += 13) {
+      if (Math.abs(x - AC.x) < 10) continue
+      seats.push(<rect key={`t${r}-${x}`} x={x} y={T - 22 - r * 14} width="9" height="9" rx="2" className={r === 0 ? 'v-seat vipseat' : 'v-seat'} />)
+      seats.push(<rect key={`b${r}-${x}`} x={x} y={B + 13 + r * 14} width="9" height="9" rx="2" className={r === 0 ? 'v-seat vipseat' : 'v-seat'} />)
+    }
+    for (let c = 0; c < 5; c++) for (let y = T - 2; y <= B - 6; y += 13) {
+      seats.push(<rect key={`l${c}-${y}`} x={L - 24 - c * 14} y={y} width="9" height="9" rx="2" className={c === 0 ? 'v-seat vipseat' : 'v-seat'} />)
+      seats.push(<rect key={`rr${c}-${y}`} x={R + 15 + c * 14} y={y} width="9" height="9" rx="2" className={c === 0 ? 'v-seat vipseat' : 'v-seat'} />)
+    }
+  }
+  const towers = [[38, 34], [W - 38, 34], [38, H - 40], [W - 38, H - 40]]
+  return (<g>
+    {light && towers.map(([x, y], i) => {
+      const dx = AC.x - x, dy = AC.y - y, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len, sp = 70
+      return <path key={i} className={`v-flood f${i}`} d={`M${x} ${y} L${AC.x + nx * sp} ${AC.y + ny * sp} L${AC.x - nx * sp} ${AC.y - ny * sp}Z`} fill={`url(#vf${i})`} />
+    })}
+    <g className="v-items">{seats}</g>
+    {shape === 'round'
+      ? <ellipse cx={AC.x} cy={AC.y} rx={PF.w / 2 + 14} ry={PF.h / 2 + 10} className="v-plat" />
+      : <rect x={AC.x - PF.w / 2} y={AC.y - PF.h / 2} width={PF.w} height={PF.h} rx="8" className="v-plat" />}
+    <Field sport={sport} />
+    <g className="v-win">
+      <rect x={AC.x - 27} y={AC.y + 44} width="18" height="12" /><rect x={AC.x - 9} y={AC.y + 38} width="18" height="18" className="g1" /><rect x={AC.x + 9} y={AC.y + 48} width="18" height="8" />
+      <text x={AC.x - 18} y={AC.y + 53} textAnchor="middle">2</text><text x={AC.x} y={AC.y + 50} textAnchor="middle">1</text><text x={AC.x + 18} y={AC.y + 55} textAnchor="middle">3</text>
+    </g>
+    <text x={AC.x} y={AC.y + 66} textAnchor="middle" className="v-sm2 d">PODIUM</text>
+    {towers.map(([x, y], i) => <g key={`tw${i}`} className="v-tower"><rect x={x - 9} y={y - 6} width="18" height="10" rx="2" />{[-5, 0, 5].map((o) => <circle key={o} cx={x + o} cy={y - 1} r="2.2" className={light ? 'on' : ''} />)}</g>)}
+  </g>)
+}
+
 function build(kind, booth) {
   const items = []
   let seats = 0
@@ -73,6 +142,7 @@ function build(kind, booth) {
 }
 
 const SETUPS = [
+  ['arena', 'Sports arena', ''],
   ['theatre', 'Theatre', 'seats in this sample plan'],
   ['banquet', 'Banquet', 'guests at rounds of 10 in this sample plan'],
   ['classroom', 'Classroom', 'delegates in this sample plan'],
@@ -81,7 +151,7 @@ const SETUPS = [
 ]
 
 const VENUES = [
-  ['hall', 'Exhibition hall', 'Indoor halls for trade fairs and expos', 'hall', 'expo', 'Large indoor halls for international trade fairs, expos and pavilions.'],
+  ['hall', 'Exhibition hall', 'Expos, carnivals and sports arenas', 'hall', 'arena', 'Large indoor halls for trade fairs, carnivals and sporting events, with a raised podium, audience seating all around and arena lighting.'],
   ['grounds', 'Open grounds', 'Outdoor grounds and pavilions', 'grounds', 'expo', 'Grand open grounds for expos, concerts, weddings and festivals.'],
   ['ballroom', 'Grand ballroom', 'Five-star ballroom', 'ballroom', 'banquet', 'Elegant ballrooms for galas, award nights and VIP dinners.'],
   ['conference', 'Conference hall', 'Summits and keynotes', 'ballroom', 'theatre', 'Refined halls for leadership summits, conferences and launches.'],
@@ -106,10 +176,12 @@ function Decor({ type }) {
 
 export default function Venue() {
   const [venue, setVenue] = useState(VENUES[0])
-  const [kind, setKind] = useState('expo')
+  const [kind, setKind] = useState('arena')
   const [booth, setBooth] = useState(BOOTHS[0])
   const [light, setLight] = useState(true)
-  const { items, seats } = useMemo(() => build(kind, booth), [kind, booth])
+  const [sport, setSport] = useState('kabaddi')
+  const [shape, setShape] = useState('round')
+  const { items } = useMemo(() => build(kind, booth), [kind, booth])
   const setup = SETUPS.find((x) => x[0] === kind)
   const pick = (v) => { setVenue(v); setKind(v[4]) }
   const type = venue[3]
@@ -142,9 +214,19 @@ export default function Venue() {
                   {BOOTHS.map((b) => { const on = b[0] === booth[0] && b[1] === booth[1]; return <button key={b.join('x')} id={`booth-${b.join('x')}`} role="tab" aria-selected={on} className={on ? 'on' : ''} onClick={() => setBooth(b)}>{b[0]} × {b[1]} m</button> })}
                 </div>
               </>}
-              <div className="v-cap"><b>{seats.toLocaleString('en-IN')}</b><span>{setup[2]}</span></div>
+              {kind === 'arena' && <>
+                <p className="v-lab">Sport</p>
+                <div className="v-tabs sm" role="tablist" aria-label="Sport">
+                  {SPORTS.map(([k, t]) => <button key={k} id={`sport-${k}`} role="tab" aria-selected={sport === k} className={sport === k ? 'on' : ''} onClick={() => setSport(k)}>{t}</button>)}
+                </div>
+                <p className="v-lab">Audience seating</p>
+                <div className="v-tabs sm" role="tablist" aria-label="Audience seating">
+                  {SHAPES.map(([k, t]) => <button key={k} id={`shape-${k}`} role="tab" aria-selected={shape === k} className={shape === k ? 'on' : ''} onClick={() => setShape(k)}>{t}</button>)}
+                </div>
+                <p className="v-desc">{sport === 'ice' ? 'Like the 7,000 sq ft ice-skating podium we designed: rink, audience all around and show lighting.' : sport === 'football' ? 'A turf podium for exhibition matches, with stands on every side and floodlights.' : 'A raised kabaddi mat at the centre, the crowd close around it and floodlights overhead.'}</p>
+              </>}
               {kind === 'banquet' && <div className="v-leg"><span><i className="lg-vip" />VIP tables</span><span><i className="lg-g" />Guest tables</span></div>}
-              <label className="v-tog" htmlFor="v-light"><input id="v-light" type="checkbox" checked={light} onChange={(e) => setLight(e.target.checked)} /> Show stage lighting</label>
+              <label className="v-tog" htmlFor="v-light"><input id="v-light" type="checkbox" checked={light} onChange={(e) => setLight(e.target.checked)} /> Show lighting</label>
             </div>
             <div className="v-plan">
               <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Illustrative ${setup[1]} layout in a ${venue[1].toLowerCase()} with stage, podium and lighting`}>
@@ -152,12 +234,14 @@ export default function Venue() {
                   <pattern id="vg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.05)" /></pattern>
                   <pattern id="vc" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M14 2l12 12-12 12L2 14z" fill="none" stroke="rgba(217,178,92,.09)" /></pattern>
                   <linearGradient id="vb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff3c4" stopOpacity=".75" /><stop offset="1" stopColor="#fff3c4" stopOpacity="0" /></linearGradient>
+                  {[0, 1, 2, 3].map((i) => <linearGradient key={i} id={`vf${i}`} x1={i % 2 ? '1' : '0'} y1={i < 2 ? '0' : '1'} x2={i % 2 ? '0' : '1'} y2={i < 2 ? '1' : '0'}><stop offset="0" stopColor="#fff6d0" stopOpacity=".7" /><stop offset=".55" stopColor="#ffe9a8" stopOpacity=".18" /><stop offset="1" stopColor="#ffe9a8" stopOpacity="0" /></linearGradient>)}
                   <radialGradient id="vu"><stop offset="0" stopColor="#ffcf7a" stopOpacity=".65" /><stop offset="1" stopColor="#ff9f4a" stopOpacity="0" /></radialGradient>
                   <radialGradient id="vl" cx=".5" cy="0" r=".9"><stop offset="0" stopColor="#ffe9a8" stopOpacity=".5" /><stop offset="1" stopColor="#ffe9a8" stopOpacity="0" /></radialGradient>
                 </defs>
                 <rect x="10" y="8" width={W - 20} height={H - 16} rx="10" className={`v-floor ${type}`} />
                 <rect x="10" y="8" width={W - 20} height={H - 16} rx="10" fill={type === 'ballroom' ? 'url(#vc)' : 'url(#vg)'} />
                 <Decor type={type} />
+                {kind === 'arena' ? <Arena sport={sport} shape={shape} light={light} /> : <>
                 {light && <g className="v-beams">
                   <path d={`M${STAGE.x + 20} ${STAGE.y + STAGE.h} L${STAGE.x - 70} ${H - 30} L${STAGE.x + STAGE.w + 70} ${H - 30} L${STAGE.x + STAGE.w - 20} ${STAGE.y + STAGE.h}Z`} fill="url(#vl)" />
                   {[STAGE.x + 14, STAGE.x + 70, STAGE.x + STAGE.w - 70, STAGE.x + STAGE.w - 14].map((x, i) => <path key={x} className={`v-beam b${i}`} d={`M${x} ${STAGE.y + 4} L${x - 26 + i * 8} ${STAGE.y + 150} L${x + 26 + i * 8} ${STAGE.y + 150}Z`} fill="url(#vb)" />)}
@@ -176,6 +260,7 @@ export default function Venue() {
                 {light && <><g className="v-spk"><rect x={STAGE.x - 26} y={STAGE.y + 14} width="12" height="26" rx="2" /><rect x={STAGE.x + STAGE.w + 14} y={STAGE.y + 14} width="12" height="26" rx="2" /></g></>}
                 {kind !== 'expo' && <rect x="110" y="80" width="380" height="6" rx="3" className="v-aisle" />}
                 <g key={kind + booth.join()} className="v-items">{items}</g>
+                </>}
                 <g className="v-exit"><rect x="10" y="170" width="6" height="40" /><rect x={W - 16} y="170" width="6" height="40" /><rect x="270" y={H - 14} width="60" height="6" /></g>
                 <text x="24" y={H - 18} className="v-sm">Exit</text><text x={W - 52} y={H - 18} className="v-sm">Entry</text>
               </svg>

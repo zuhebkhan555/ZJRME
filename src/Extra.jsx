@@ -120,7 +120,6 @@ export function Safety() {
 const STATS = [
   ['300+', '', 'events delivered'],
   ['20', 'years', 'of event leadership by our Director, Jayashri'],
-  ['5–15', '', 'large-scale events every year'],
   ['Lakhs', '', 'of delighted guests and visitors'],
   ['29', '', 'industries we create events for'],
 ]

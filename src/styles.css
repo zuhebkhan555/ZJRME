@@ -669,3 +669,18 @@ footer img{height:auto;width:220px}
 @keyframes vsweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 @keyframes vpulse{from{opacity:.45}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.v-beam,.v-up{animation:none}}
+
+/* count-up numbers stay inline inside stat figures */
+.stx b .cu,.ab-stats b .cu,b .cu{display:inline!important;margin:0!important;font:inherit!important;color:inherit!important}
+.stx-in{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.stx-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.stx b{font-size:40px}}
+
+/* sports arena */
+.v-plat{fill:#3a2a14;stroke:#d9b25c;stroke-width:2.5;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.f-kab .mat{fill:#c9762e}.f-kab line{stroke:#fff3dc;stroke-width:1.4}.f-kab line.d{stroke-dasharray:3 3}.f-kab .lobby{fill:#8a4a1c}
+.f-foot .turf{fill:#2f8f3e}.f-foot .stripe{fill:#36a047}.f-foot .ln{fill:none;stroke:#eafbe9;stroke-width:1.3}.f-foot .goal{fill:#fff}
+.f-ice .ice{fill:#e6f6fd;stroke:#9fd3ea;stroke-width:2}.f-ice line{stroke-width:2.5}.f-ice .red{stroke:#d64545}.f-ice .blue{stroke:#2f6fd6}.f-ice .c{fill:none;stroke-width:1.5}
+.v-win rect{fill:#b8c3c8;stroke:#6f7b80}.v-win .g1{fill:#f3d48a;stroke:#a77b26}.v-win text{font:700 8px Figtree,sans-serif;fill:#1a1205}
+.vipseat{fill:#f3d48a!important}
+.v-tower rect{fill:#2a3439;stroke:#8a979c}.v-tower circle{fill:#39454a}.v-tower circle.on{fill:#fff6d0;filter:drop-shadow(0 0 4px #ffe08a)}
+.v-flood{mix-blend-mode:screen;transform-box:view-box;animation:vpulse 4s ease-in-out infinite alternate}.v-flood.f1{animation-delay:-1s}.v-flood.f2{animation-delay:-2s}.v-flood.f3{animation-delay:-3s}

@@ -40,7 +40,7 @@ export function CountUp({ value }) {
     ref.current && io.observe(ref.current)
     return () => { io.disconnect(); cancelAnimationFrame(raf) }
   }, [value])
-  return <span ref={ref}>{shown}</span>
+  return <span ref={ref} className="cu">{shown}</span>
 }
 
 // Buttons drift toward the pointer; the hero logo tilts in 3D with it.

@@ -77,7 +77,6 @@ function About() {
           <p>From state and national expos to international delegations and global stages, our team takes an event from first idea to final applause: concept, design, venue, production, partners, hospitality and on-ground operations.</p>
           <div className="stats">
             <div><b><CountUp value="300+" /></b><span>events delivered</span></div>
-            <div><b>5–15</b><span>large-scale events every year</span></div>
             <div><b>Lakhs</b><span>of delighted guests and visitors</span></div>
             <div><b>360°</b><span>planning, design and delivery in-house</span></div>
           </div>
