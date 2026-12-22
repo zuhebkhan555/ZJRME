@@ -11,7 +11,7 @@ const KB = [
   [/safe|secur|fire|medical|crowd|emergenc|permit/i, 'Safety comes first at every Miraya event: crowd management, licensed security and access control, fire safety, medical teams and ambulance standby, structural and electrical checks, permits and insurance, and a full emergency plan. A dedicated event manager and a live command centre coordinate everything.', ['Plan an event', 'Talk to the team']],
   [/seat|meal|check-in|checkin|guest list|collaborat|venue|palace|biec|hotel|marriott|sheraton|itc|taj|leela|floor plan|diagram|booth size/i, 'We plan events in exhibition halls, open grounds and five-star ballrooms, with booth sizes fully customised. We plan your event space with precision: to-scale floor plans, seating charts with VIP and guest tables, meal preferences, check-in and a shared plan where you, the venue and our team comment and approve together.', ['Plan an event', 'Talk to the team']],
   [/pric|cost|budget|quote|rate/i, 'Every event is custom, so we quote after understanding the scale, city, dates and décor. Share a few details and the team will send a quote.', ['Plan an event', 'Talk to the team']],
-  [/director|jayashri|founder|experience|who/i, 'Miraya Events is led by Director Jayashri, who has almost 20 years of experience in the event industry.', ['Plan an event', 'Talk to the team']],
+  [/director|jayashree|jayashri|founder|experience|who/i, 'Miraya Events is led by Director Jayashree, who has almost 20 years of experience in the event industry.', ['Plan an event', 'Talk to the team']],
   [/contact|phone|call|email|whatsapp|human|team|talk|exhibit|sponsor/i, null, null],
   [/\b(hi|hello|hey|namaste)\b/i, 'Namaste! How can I help you today?', MAIN],
 ]

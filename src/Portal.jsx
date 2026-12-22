@@ -106,7 +106,7 @@ export default function Portal({ open, onClose }) {
                   </div>
                   <div className="pt-card">
                     <h3>Your event team</h3>
-                    <p>{EVENT.manager}, with Director Jayashri overseeing.</p>
+                    <p>{EVENT.manager}, with Director Jayashree overseeing.</p>
                     <a className="btn g sm" href={waLink(`Hello Miraya Events, a question about ${EVENT.name}:`)}>Message on WhatsApp</a>
                     <p className="pt-help" style={{ marginTop: 10 }}>{CONTACT.phone} · {CONTACT.email}</p>
                   </div>

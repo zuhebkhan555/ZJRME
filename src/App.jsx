@@ -93,8 +93,8 @@ function Leader() {
         <Reveal className="panel">
           <div className="kicker">Leadership</div>
           <h2>Led by two decades in events</h2>
-          <p className="lead">Miraya Events is led by its Director, <span className="gold">Jayashri</span>, who has been creating and delivering events for almost 20 years.</p>
-          <p>Over two decades, Jayashri has led events of every size, from intimate institutional ceremonies to multi-day international expos. That experience is why Miraya is trusted by senior professionals, leading institutions, corporates and public leaders across India, and why every event is planned in detail before it reaches the floor.</p>
+          <p className="lead">Miraya Events is led by its Director, <span className="gold">Jayashree</span>, who has been creating and delivering events for almost 20 years.</p>
+          <p>Over two decades, Jayashree has led events of every size, from intimate institutional ceremonies to multi-day international expos. That experience is why Miraya is trusted by senior professionals, leading institutions, corporates and public leaders across India, and why every event is planned in detail before it reaches the floor.</p>
           <div className="stats">
             <div><b><CountUp value="~20" /></b><span>years in the event industry</span></div>
             <div><b>2</b><span>decades of large-scale delivery</span></div>
