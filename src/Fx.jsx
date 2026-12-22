@@ -67,3 +67,52 @@ export function usePointerFx(reduce) {
     return () => removeEventListener('pointermove', move)
   }, [reduce])
 }
+
+// Scroll-linked 3D: every block on the page turns into place as it rises into view, each with its own style
+// of motion (flip, swing, spin, fold, tilt), and turns back out when scrolling up. Uses the individual
+// rotate/translate/scale properties so it layers on top of the existing framer-motion reveals.
+const FX = [
+  { o: '50% 100%', f: (k, m) => ({ r: `1 0 0 ${72 * k * m}deg`, t: `0 ${90 * k}px`, s: 1 - 0.1 * k }) },          // flip up
+  { o: '0% 50%', f: (k, m) => ({ r: `0 1 0 ${-62 * k * m}deg`, t: `${-70 * k * m}px ${40 * k}px`, s: 1 }) },       // swing from left
+  { o: '100% 50%', f: (k, m) => ({ r: `0 1 0 ${62 * k * m}deg`, t: `${70 * k * m}px ${40 * k}px`, s: 1 }) },       // swing from right
+  { o: '50% 50%', f: (k, m) => ({ r: `0 0 1 ${-14 * k * m}deg`, t: `0 ${70 * k}px`, s: 1 - 0.38 * k }) },          // spin and zoom
+  { o: '50% 0%', f: (k, m) => ({ r: `1 0 0 ${-64 * k * m}deg`, t: `0 ${70 * k}px`, s: 1 }) },                    // fold down
+  { o: '50% 50%', f: (k, m) => ({ r: `1 1 0 ${48 * k * m}deg`, t: `0 ${80 * k}px`, s: 1 - 0.2 * k }) },            // diagonal tumble
+]
+const GRIDS = '.rb-in,.svc,.stx-in,.why,.ths,.v-feats,.v-sides,.gal,.sf-grid,.pil,.prm,.ind,.who,.nda,.promise,footer .wrap > div:nth-child(2)'
+const BLOCKS = 'main section .panel, .v-app, .booth-pic, form.panel, main section h2, main section .head, main section .lead:not(#hero .lead)'
+
+export function useScroll3D(reduce) {
+  useEffect(() => {
+    if (reduce) return
+    let items = [], raf = 0, alive = true
+    const collect = () => {
+      const seen = new Set(), list = []
+      const add = (el, i) => { if (!el || seen.has(el) || el.closest('#hero')) return; seen.add(el); list.push({ el, fx: FX[i % FX.length] }) }
+      document.querySelectorAll(GRIDS).forEach((g, gi) => { g.classList.add('p3d'); [...g.children].forEach((c, i) => add(c, gi + i)) })
+      document.querySelectorAll(BLOCKS).forEach((b, i) => { if (b.parentElement) b.parentElement.classList.add('p3d'); add(b, i * 2 + 1) })
+      list.forEach(({ el, fx }) => { el.style.transformOrigin = fx.o; el.classList.add('s3d') })
+      items = list
+    }
+    const frame = () => {
+      raf = 0
+      if (!alive) return
+      const vh = innerHeight, m = innerWidth < 760 ? 0.6 : 1
+      for (const it of items) {
+        const r = it.el.getBoundingClientRect()
+        if (r.bottom < -50 || r.top > vh + 50) continue
+        let p = (vh - r.top) / (vh * 0.42)
+        p = p < 0 ? 0 : p > 1 ? 1 : p
+        const k = Math.pow(1 - p, 2)
+        const v = it.fx.f(k, m)
+        it.el.style.rotate = k < 0.001 ? '' : v.r
+        it.el.style.translate = k < 0.001 ? '' : v.t
+        it.el.style.scale = k < 0.001 ? '' : String(v.s)
+      }
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame) }
+    const t = setTimeout(() => { collect(); kick() }, 400)
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick)
+    return () => { alive = false; clearTimeout(t); cancelAnimationFrame(raf); removeEventListener('scroll', kick); removeEventListener('resize', kick) }
+  }, [reduce])
+}

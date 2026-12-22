@@ -689,3 +689,8 @@ footer img{height:auto;width:220px}
 .f-bd .court{fill:#2f7d55}.f-bd .ln{fill:none;stroke:#f4fff6;stroke-width:1}.f-bd .net{stroke:#f3d48a;stroke-width:2}
 .f-sk .rink{fill:#5d6f7b;stroke:#b8c8d2;stroke-width:2}.f-sk .lane{fill:none;stroke:#e9f1f5;stroke-width:1.2;stroke-dasharray:5 4}.f-sk .start{stroke:#f3d48a;stroke-width:3}
 .v-tabs.sm{flex-wrap:wrap}
+
+/* scroll-linked 3D */
+.p3d{perspective:1300px;perspective-origin:50% 60%}
+.s3d{will-change:rotate,translate,scale;backface-visibility:hidden}
+@media(prefers-reduced-motion:reduce){.s3d{rotate:none!important;translate:none!important;scale:none!important}}

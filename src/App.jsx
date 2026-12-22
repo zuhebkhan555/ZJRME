@@ -7,7 +7,7 @@ import Portal from './Portal.jsx'
 import { Design, Stands, Why, Ribbon, Safety, Stats, Gallery } from './Extra.jsx'
 import Venue from './Venue.jsx'
 import Intro from './Intro.jsx'
-import { ScrollProgress, CountUp, usePointerFx } from './Fx.jsx'
+import { ScrollProgress, CountUp, usePointerFx, useScroll3D } from './Fx.jsx'
 import { CONTACT, ICONS, SERVICES, THEMES, STEPS, WHO, EVENT_TYPES, PILLARS, PROMISES, INDUSTRIES, waLink } from './data.js'
 
 const ease = [0.2, 0.7, 0.2, 1]
@@ -311,6 +311,7 @@ export default function App() {
   const lenisRef = useRef(null)
   const reduce = useReducedMotion()
   usePointerFx(reduce)
+  useScroll3D(reduce)
   const [portal, setPortal] = useState(() => location.hash === '#client-login')
   useEffect(() => {
     const h = () => setPortal(location.hash === '#client-login')
