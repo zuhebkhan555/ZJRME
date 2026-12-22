@@ -20,7 +20,7 @@ const SIDES = [
 ]
 
 
-const SPORTS = [['kabaddi', 'Kabaddi'], ['football', 'Football'], ['ice', 'Ice skating']]
+const SPORTS = [['kabaddi', 'Kabaddi'], ['football', 'Football'], ['basketball', 'Basketball'], ['volleyball', 'Volleyball'], ['badminton', 'Badminton'], ['skating', 'Skating']]
 const SHAPES = [['round', 'Round'], ['rect', 'Rectangular']]
 const AC = { x: 300, y: 190 }, PF = { w: 184, h: 140 }
 
@@ -39,10 +39,32 @@ function Field({ sport }) {
     <rect x={fx} y={AC.y - 26} width="16" height="32" className="ln" /><rect x={fx + fw - 16} y={AC.y - 26} width="16" height="32" className="ln" />
     <rect x={fx - 5} y={AC.y - 17} width="5" height="14" className="goal" /><rect x={fx + fw} y={AC.y - 17} width="5" height="14" className="goal" />
   </g>)
-  return (<g className="f-ice">
-    <rect x={fx - 6} y={fy} width={fw + 12} height={fh} rx="26" className="ice" />
-    <line x1={AC.x} y1={fy} x2={AC.x} y2={fy + fh} className="red" /><line x1={AC.x - 30} y1={fy} x2={AC.x - 30} y2={fy + fh} className="blue" /><line x1={AC.x + 30} y1={fy} x2={AC.x + 30} y2={fy + fh} className="blue" />
-    <circle cx={AC.x} cy={AC.y - 10} r="14" className="blue c" /><circle cx={AC.x - 46} cy={AC.y - 10} r="9" className="red c" /><circle cx={AC.x + 46} cy={AC.y - 10} r="9" className="red c" />
+  if (sport === 'basketball') return (<g className="f-bb">
+    <rect x={fx} y={fy} width={fw} height={fh} rx="2" className="wood" />
+    <rect x={fx} y={fy} width={fw} height={fh} rx="2" className="ln" /><line x1={AC.x} y1={fy} x2={AC.x} y2={fy + fh} className="ln" /><circle cx={AC.x} cy={AC.y - 10} r="11" className="ln" />
+    <rect x={fx} y={AC.y - 22} width="24" height="24" className="key" /><rect x={fx + fw - 24} y={AC.y - 22} width="24" height="24" className="key" />
+    <path d={`M${fx} ${AC.y - 42} A34 34 0 0 1 ${fx} ${AC.y + 22}`} className="ln" transform={`translate(0 0)`} />
+    <path d={`M${fx + fw} ${AC.y - 42} A34 34 0 0 0 ${fx + fw} ${AC.y + 22}`} className="ln" />
+    <circle cx={fx + 6} cy={AC.y - 10} r="3" className="hoop" /><circle cx={fx + fw - 6} cy={AC.y - 10} r="3" className="hoop" />
+  </g>)
+  if (sport === 'volleyball') return (<g className="f-vb">
+    <rect x={fx - 8} y={fy - 4} width={fw + 16} height={fh + 8} rx="2" className="free" />
+    <rect x={fx + 10} y={fy + 6} width={fw - 20} height={fh - 12} className="court" />
+    <rect x={fx + 10} y={fy + 6} width={fw - 20} height={fh - 12} className="ln" /><line x1={AC.x - 17} y1={fy + 6} x2={AC.x - 17} y2={fy + fh - 6} className="ln" /><line x1={AC.x + 17} y1={fy + 6} x2={AC.x + 17} y2={fy + fh - 6} className="ln" />
+    <line x1={AC.x} y1={fy} x2={AC.x} y2={fy + fh} className="net" />
+  </g>)
+  if (sport === 'badminton') return (<g className="f-bd">
+    {[-1, 1].map((k) => { const cx = AC.x + k * 32, x = cx - 26, y = fy + 4, w = 52, h = fh - 8; return <g key={k}>
+      <rect x={x} y={y} width={w} height={h} className="court" /><rect x={x} y={y} width={w} height={h} className="ln" />
+      <line x1={x + 4} y1={y} x2={x + 4} y2={y + h} className="ln" /><line x1={x + w - 4} y1={y} x2={x + w - 4} y2={y + h} className="ln" />
+      <line x1={x} y1={y + h / 2} x2={x + w} y2={y + h / 2} className="net" /><line x1={cx} y1={y} x2={cx} y2={y + h / 2 - 9} className="ln" /><line x1={cx} y1={y + h / 2 + 9} x2={cx} y2={y + h} className="ln" />
+    </g> })}
+  </g>)
+  return (<g className="f-sk">
+    <rect x={fx - 6} y={fy} width={fw + 12} height={fh} rx="38" className="rink" />
+    <rect x={fx + 6} y={fy + 12} width={fw - 12} height={fh - 24} rx="26" className="lane" />
+    <rect x={fx + 18} y={fy + 24} width={fw - 36} height={fh - 48} rx="14" className="lane" />
+    <line x1={AC.x} y1={fy} x2={AC.x} y2={fy + 12} className="start" />
   </g>)
 }
 
@@ -223,7 +245,7 @@ export default function Venue() {
                 <div className="v-tabs sm" role="tablist" aria-label="Audience seating">
                   {SHAPES.map(([k, t]) => <button key={k} id={`shape-${k}`} role="tab" aria-selected={shape === k} className={shape === k ? 'on' : ''} onClick={() => setShape(k)}>{t}</button>)}
                 </div>
-                <p className="v-desc">{sport === 'ice' ? 'Like the 7,000 sq ft ice-skating podium we designed: rink, audience all around and show lighting.' : sport === 'football' ? 'A turf podium for exhibition matches, with stands on every side and floodlights.' : 'A raised kabaddi mat at the centre, the crowd close around it and floodlights overhead.'}</p>
+                <p className="v-desc">A raised podium at the centre, the audience all around and show lighting overhead.</p>
               </>}
               {kind === 'banquet' && <div className="v-leg"><span><i className="lg-vip" />VIP tables</span><span><i className="lg-g" />Guest tables</span></div>}
               <label className="v-tog" htmlFor="v-light"><input id="v-light" type="checkbox" checked={light} onChange={(e) => setLight(e.target.checked)} /> Show lighting</label>
