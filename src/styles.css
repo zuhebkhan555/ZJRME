@@ -607,3 +607,52 @@ header img{height:52px}
 #hero .logo{width:min(560px,86vw)}
 footer img{height:auto;width:220px}
 @media(max-width:600px){header img{height:40px}}
+
+/* ===== 3D opening ===== */
+.intro3d{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse 60% 55% at 50% 50%,#1c5a5e 0%,transparent 70%),linear-gradient(125deg,#0f3f46 0%,#1b4a47 45%,#5c4a28 80%,#7a5526 100%);
+  transition:clip-path 1.05s cubic-bezier(.77,0,.18,1),opacity 1.05s ease;clip-path:circle(150% at 50% 50%)}
+.intro3d.out{clip-path:circle(0% at 50% 46%);opacity:.6}
+.i3-stage{position:relative;display:grid;place-items:center;perspective:1100px}
+.i3-logo{position:relative;width:min(640px,84vw);transform-style:preserve-3d;
+  animation:i3fly 2.2s cubic-bezier(.16,.84,.24,1) both}
+.i3-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.i3-sweep{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:url(logo-hd.png) center/contain no-repeat;mask:url(logo-hd.png) center/contain no-repeat;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,246,214,.95) 50%,transparent 65%) no-repeat;background-size:250% 100%;
+  animation:i3sweep 1.6s .9s ease-in-out both}
+.i3-ring{position:absolute;width:min(760px,96vw);aspect-ratio:1;border-radius:50%;animation:i3spin 6s linear infinite}
+.i3-ring i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;
+  background:radial-gradient(circle,#ffe7a6,#c9993e 60%,transparent 70%);
+  transform:rotate(var(--a)) translateY(calc(min(760px,96vw) * -.42));opacity:0;animation:i3spark 2.4s var(--d) ease-out both}
+.i3-ring i:nth-child(3n){background:radial-gradient(circle,#9ff1e6,#1f8f8a 60%,transparent 70%)}
+.i3-tag{margin:26px 0 0;font:clamp(18px,2.2vw,26px) Marcellus,serif;color:#ecd193;letter-spacing:.04em;opacity:0;animation:i3up 1s 1.3s ease both}
+@keyframes i3fly{0%{opacity:0;transform:translateZ(-700px) rotateY(-70deg) rotateX(24deg) scale(.6);filter:blur(10px)}
+  60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none}}
+@keyframes i3sweep{from{background-position:120% 0}to{background-position:-60% 0}}
+@keyframes i3spin{to{transform:rotate(360deg)}}
+@keyframes i3spark{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.3)}40%{opacity:1}100%{opacity:.75;transform:rotate(var(--a)) translateY(calc(min(760px,96vw) * -.42)) scale(1)}}
+@keyframes i3up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* hero logo: floats and tilts toward the pointer */
+.logo-3d{position:relative;width:min(560px,86vw);margin:0 auto 22px;perspective:900px;
+  transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .35s ease-out;animation:floaty 6s ease-in-out infinite}
+.logo-3d .logo{width:100%!important;margin:0!important}
+.logo-shine{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask:url(logo-hd.png) center/contain no-repeat;mask:url(logo-hd.png) center/contain no-repeat;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,246,214,.75) 50%,transparent 60%);background-size:300% 100%;animation:shine 7s 3s ease-in-out infinite}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes shine{0%,70%{background-position:130% 0}100%{background-position:-80% 0}}
+
+/* scroll progress */
+.sprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;pointer-events:none}
+.sprog i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#1f8f8a,#d9b877,#b0603e)}
+
+/* magnetic buttons ease back */
+.btn{transition:translate .25s ease-out,transform .25s,box-shadow .25s}
+
+/* BGCE links */
+.bg-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.bg-links .btn{gap:8px}
+
+@media(prefers-reduced-motion:reduce){.intro3d{display:none}.logo-3d,.logo-shine{animation:none;transform:none}}

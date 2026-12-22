@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { STEPS, TAGLINES, WHY, STANDS } from './data.js'
+import { CountUp } from './Fx.jsx'
 
 const ease = [0.2, 0.7, 0.2, 1]
 const Reveal = ({ delay = 0, children, ...p }) => (
@@ -130,7 +131,7 @@ export function Stats() {
       <div className="stx-in">
         {STATS.map(([n, u, l], i) => (
           <motion.div key={l} initial={{ opacity: 0, y: 30, rotateX: 35, transformPerspective: 700 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease, delay: i * 0.08 }}>
-            <b>{n}<small>{u}</small></b><span>{l}</span>
+            <b><CountUp value={n} /><small>{u}</small></b><span>{l}</span>
           </motion.div>
         ))}
       </div>

@@ -8,6 +8,7 @@ export const CONTACT = {
   maps: 'https://www.google.com/maps/search/?api=1&query=Miraya%20Events%2C%20Block%203%2C%20408%2C%203rd%20A%20Main%20Rd%2C%20HRBR%20Layout%203rd%20Block%2C%20Kalyan%20Nagar%2C%20Bengaluru%2C%20Karnataka%20560043',
   linkedin: 'https://www.linkedin.com/company/miraya-llc',
   bgce: 'http://bgce.in/',
+  instagram: 'https://www.instagram.com/bharatglobalculturalexpo/',
   google: 'https://share.google/8h5bPMY3oJCOTf7rQ',
 }
 

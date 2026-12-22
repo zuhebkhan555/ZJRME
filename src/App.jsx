@@ -6,6 +6,8 @@ import Assistant from './Assistant.jsx'
 import Portal from './Portal.jsx'
 import { Design, Stands, Why, Ribbon, Safety, Stats, Gallery } from './Extra.jsx'
 import Venue from './Venue.jsx'
+import Intro from './Intro.jsx'
+import { ScrollProgress, CountUp, usePointerFx } from './Fx.jsx'
 import { CONTACT, ICONS, SERVICES, THEMES, STEPS, WHO, EVENT_TYPES, PILLARS, PROMISES, INDUSTRIES, waLink } from './data.js'
 
 const ease = [0.2, 0.7, 0.2, 1]
@@ -42,8 +44,11 @@ function Hero() {
   return (
     <section id="hero" className="pad" data-s="0">
       <div className="wrap">
-        <motion.img className="logo" src="logo-hd.png" alt="Miraya Events logo: a peacock feather resting on a golden flute"
-          initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1.4, ease }} />
+        <div className="logo-3d">
+          <motion.img className="logo" src="logo-hd.png" alt="Miraya Events logo: a peacock feather resting on a golden flute"
+            initial={{ opacity: 0, rotateY: -35, rotateX: 18, scale: 0.85, filter: 'blur(8px)' }} animate={{ opacity: 1, rotateY: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1.6, ease }} />
+          <span className="logo-shine" aria-hidden="true" />
+        </div>
         <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.3 }}>
           Grand <span className="gold">events.</span>
         </motion.h1>
@@ -71,7 +76,7 @@ function About() {
           <p className="lead">We are a full-service event company for the moments that need thousands of people, dozens of partners and zero room for error.</p>
           <p>From state and national expos to international delegations and global stages, our team takes an event from first idea to final applause: concept, design, venue, production, partners, hospitality and on-ground operations.</p>
           <div className="stats">
-            <div><b>300+</b><span>events delivered</span></div>
+            <div><b><CountUp value="300+" /></b><span>events delivered</span></div>
             <div><b>5–15</b><span>large-scale events every year</span></div>
             <div><b>Lakhs</b><span>of delighted guests and visitors</span></div>
             <div><b>360°</b><span>planning, design and delivery in-house</span></div>
@@ -92,7 +97,7 @@ function Leader() {
           <p className="lead">Miraya Events is led by its Director, <span className="gold">Jayashri</span>, who has been creating and delivering events for almost 20 years.</p>
           <p>Over two decades, Jayashri has led events of every size, from intimate institutional ceremonies to multi-day international expos. That experience is why Miraya is trusted by senior professionals, leading institutions, corporates and public leaders across India, and why every event is planned in detail before it reaches the floor.</p>
           <div className="stats">
-            <div><b>~20</b><span>years in the event industry</span></div>
+            <div><b><CountUp value="~20" /></b><span>years in the event industry</span></div>
             <div><b>2</b><span>decades of large-scale delivery</span></div>
           </div>
         </Reveal>
@@ -154,7 +159,10 @@ function Bgce() {
             <div><span className="tag">Delivered</span><h3>BGCE Roadshow</h3><p>Executed successfully, introducing the expo to partners, delegations, creators and businesses.</p></div>
             <div><span className="tag up">Coming next</span><h3>Bharat Global Cultural Expo</h3><p>Now in planning, with 20+ countries and 28 Indian states expected to take part.</p></div>
           </div>
-          <p style={{ marginTop: 22 }}><a className="btn o" href={CONTACT.bgce}>Visit bgce.in</a></p>
+          <div className="bg-links">
+            <a className="btn g" href={CONTACT.bgce} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c-3 3.5-3 14.5 0 18M12 3c3 3.5 3 14.5 0 18" /></svg> Visit bgce.in</a>
+            <a className="btn o" href={CONTACT.instagram} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg> @bharatglobalculturalexpo</a>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -257,6 +265,7 @@ function Contact() {
                 <div><address>{CONTACT.address.map((l) => <span key={l}>{l}</span>)}</address><a href={CONTACT.maps}>Open in Google Maps →</a></div>
               </div>
             </li>
+            <li><b>BGCE on Instagram</b><a href={CONTACT.instagram} target="_blank" rel="noopener">@bharatglobalculturalexpo →</a></li>
             <li><b>Find us on Google</b><a href={CONTACT.google}>Miraya Events on Google →</a></li>
           </ul>
         </Reveal>
@@ -290,7 +299,7 @@ function Footer() {
         <div><b>Visit us</b><a href={CONTACT.maps}>{CONTACT.address[0]}<br />{CONTACT.address[1]}<br />{CONTACT.address[2]}</a></div>
         <div><b>Contact</b><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><a href={`https://wa.me/${CONTACT.wa}`}>WhatsApp us</a><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><span>{CONTACT.city}</span></div>
         <div><b>Clients</b><a href="#client-login">Client login</a></div>
-        <div><b>Connect</b><a href={CONTACT.google}>Find us on Google</a><a href={CONTACT.linkedin}>LinkedIn</a><a href={CONTACT.bgce}>bgce.in</a></div>
+        <div><b>Connect</b><a href={CONTACT.google}>Find us on Google</a><a href={CONTACT.linkedin}>LinkedIn</a><a href={CONTACT.instagram}>Instagram: BGCE</a><a href={CONTACT.bgce}>bgce.in</a></div>
         <div className="cp">© 2026 Miraya Events Private Limited · All rights reserved</div>
       </div>
     </footer>
@@ -302,6 +311,7 @@ export default function App() {
   const hdRef = useRef(null)
   const lenisRef = useRef(null)
   const reduce = useReducedMotion()
+  usePointerFx(reduce)
   const [portal, setPortal] = useState(() => location.hash === '#client-login')
   useEffect(() => {
     const h = () => setPortal(location.hash === '#client-login')
@@ -365,6 +375,8 @@ export default function App() {
       </main>
       <Footer />
       <Assistant reduce={reduce} />
+      <ScrollProgress />
+      <Intro reduce={reduce} />
       <Portal open={portal} onClose={closePortal} />
     </>
   )
