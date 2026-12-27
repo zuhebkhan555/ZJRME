@@ -48,7 +48,7 @@ export default function Portal({ open, onClose }) {
   const login = (e) => {
     e.preventDefault()
     if (email.trim().toLowerCase() === DEMO.email && pass === DEMO.pass) { setUser(email); setErr('') }
-    else setErr('Those details did not match. Use the demo account below to preview the portal.')
+    else setErr('Those details did not match. Please check them with your event manager.')
   }
   const done = MILESTONES.filter((m) => m[1] === 'done').length
   const pct = Math.round(((done + 0.5 * MILESTONES.filter((m) => m[1] === 'active').length) / MILESTONES.length) * 100)
@@ -59,7 +59,7 @@ export default function Portal({ open, onClose }) {
         <motion.div className="portal" role="dialog" aria-label="Client portal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
           <div className="pt-top pad">
             <img src="logo.png" srcSet="logo.png 1x, logo-hd.png 2x" alt="Miraya Events" />
-            <span className="pt-tag">Client portal · demo</span>
+            <span className="pt-tag">Client portal</span>
             {user && <button className="btn o sm" onClick={() => setUser(null)}>Sign out</button>}
             <button className="pt-x" aria-label="Close client portal" onClick={onClose}>×</button>
           </div>
@@ -72,7 +72,6 @@ export default function Portal({ open, onClose }) {
               <label htmlFor="pp">Password<input id="pp" type="password" autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} required /></label>
               {err && <p className="pt-err">{err}</p>}
               <button className="btn g" type="submit">Sign in</button>
-              <button type="button" className="pt-demo" onClick={() => { setEmail(DEMO.email); setPass(DEMO.pass) }}>Fill in the demo account ({DEMO.email} / {DEMO.pass})</button>
               <p className="pt-help">Need access? <a href={waLink('Hello Miraya Events, I need access to the client portal.')}>Ask your event manager on WhatsApp</a>.</p>
             </motion.form>
           ) : (
