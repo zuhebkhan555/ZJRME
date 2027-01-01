@@ -56,7 +56,7 @@ export function usePointerFx(reduce) {
         b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.18}px ${(e.clientY - r.top - r.height / 2) * 0.28}px`
         mag = b
       }
-      const logo = document.querySelector('#hero .logo-3d')
+      const logo = document.querySelector('#hero .hx-visual')
       if (logo) {
         const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5
         logo.style.setProperty('--ry', `${x * 18}deg`)
@@ -79,7 +79,7 @@ const FX = [
   { o: '50% 0%', f: (k, m) => ({ r: `1 0 0 ${-64 * k * m}deg`, t: `0 ${70 * k}px`, s: 1 }) },                    // fold down
   { o: '50% 50%', f: (k, m) => ({ r: `1 1 0 ${48 * k * m}deg`, t: `0 ${80 * k}px`, s: 1 - 0.2 * k }) },            // diagonal tumble
 ]
-const GRIDS = '.rb-in,.svc,.stx-in,.why,.ths,.v-feats,.v-sides,.gal,.sf-grid,.pil,.prm,.ind,.who,.nda,.promise,footer .wrap > div:nth-child(2)'
+const GRIDS = '.svc,.stx-in,.why,.ths,.v-feats,.v-sides,.gal,.sf-grid,.pil,.prm,.ind,.who,.nda,.promise,footer .wrap > div:nth-child(2)'
 const BLOCKS = 'main section .panel, .v-app, .booth-pic, form.panel, main section h2, main section .head, main section .lead:not(#hero .lead)'
 
 export function useScroll3D(reduce) {

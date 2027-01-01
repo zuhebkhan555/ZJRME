@@ -41,27 +41,35 @@ function Header({ hdRef }) {
 }
 
 function Hero() {
+  const up = (d) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1, ease, delay: d } })
   return (
     <section id="hero" className="pad" data-s="0">
-      <div className="wrap">
-        <div className="logo-3d">
-          <motion.img className="logo" src="logo-hd.png" alt="Miraya Events logo: a peacock feather resting on a golden flute"
-            initial={{ opacity: 0, rotateY: -35, rotateX: 18, scale: 0.85, filter: 'blur(8px)' }} animate={{ opacity: 1, rotateY: 0, rotateX: 0, scale: 1, filter: 'blur(0px)' }} transition={{ duration: 1.6, ease }} />
-          <span className="logo-shine" aria-hidden="true" />
+      <div className="wrap hx">
+        <div className="hx-copy">
+          <motion.div className="hx-kick" {...up(0.1)}><i />Event management · Exhibitions · Corporate events</motion.div>
+          <motion.h1 {...up(0.2)}>Grand events,<br /><span className="gold">flawlessly delivered.</span></motion.h1>
+          <motion.p className="hx-sub" {...up(0.3)}>You plan the event. We deliver the best of it.</motion.p>
+          <motion.p className="hx-lead" {...up(0.4)}>
+            A Bengaluru event company for conferences, expos, brand experiences and cultural showcases across India and abroad, planned end to end by one accountable team.
+          </motion.p>
+          <motion.div className="hx-ctas" {...up(0.5)}>
+            <a className="btn g" href="#contact">Plan your event</a>
+            <a className="hx-link" href="#work">View our work <span aria-hidden="true">→</span></a>
+          </motion.div>
         </div>
-        <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.3 }}>
-          Grand <span className="gold">events.</span>
-        </motion.h1>
-        <motion.p className="tagline" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.4 }}>You plan the event. We deliver the best of it.</motion.p>
-        <motion.p className="lead" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.5 }}>
-          Elegant, exclusive events across India and around the world, planned from A to Z and delivered so beautifully that your guests remember them for years.
-        </motion.p>
-        <motion.div className="ctas" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.7 }}>
-          <a className="btn g" href="#contact">Start a conversation</a>
-          <a className="btn o" href="#bgce">See the Bharat Global Cultural Expo</a>
+        <motion.div className="hx-visual" aria-hidden="true" initial={{ opacity: 0, rotateY: -18, x: 40 }} animate={{ opacity: 1, rotateY: 0, x: 0 }} transition={{ duration: 1.4, ease, delay: 0.3 }}>
+          <figure className="hx-f f1"><img src="work/haier.jpg" alt="" /></figure>
+          <figure className="hx-f f2"><img src="work/tecnopol.jpg" alt="" /></figure>
+          <figure className="hx-f f3"><img src="work/qoyod-lounge.jpg" alt="" /></figure>
+          <span className="hx-frame" />
         </motion.div>
-        <div className="scrollhint">Scroll to explore<i /></div>
       </div>
+      <motion.div className="wrap hx-facts" {...up(0.7)}>
+        <div><b><CountUp value="300+" /></b><span>Events delivered</span></div>
+        <div><b><CountUp value="20" /></b><span>Years of leadership</span></div>
+        <div><b><CountUp value="29" /></b><span>Industries served</span></div>
+        <div><b>India</b><span>&amp; international</span></div>
+      </motion.div>
     </section>
   )
 }
